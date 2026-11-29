@@ -273,7 +273,9 @@ test("duration displays roll over only when a full hour has elapsed", () => {
 
 test("normalizes fasting targets to safe half-hour increments", () => {
   assert.equal(normalizeTargetHours("14.2"), 14);
+  assert.equal(normalizeTargetHours("14.25"), 14.5);
   assert.equal(normalizeTargetHours(14.3), 14.5);
+  assert.equal(normalizeTargetHours(14.75), 15);
   assert.equal(normalizeTargetHours(0), 1);
   assert.equal(normalizeTargetHours(100), 48);
   assert.equal(normalizeTargetHours("not a number"), 13);
