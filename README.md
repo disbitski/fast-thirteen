@@ -169,6 +169,9 @@ In the web app, open **Settings** and change **Fasting target**. Choose from
 1 to 48 hours in half-hour steps, such as `13.5` for 13 hours and 30 minutes.
 The setting saves automatically.
 
+Values between half-hour steps round to the nearest step. Halfway values
+round up, so `14.25` becomes `14.5` hours.
+
 The new target applies when you start your next fast. An active fast and past
 sessions keep the target they started with, so changing this setting does not
 change whether those sessions reached their goal.
