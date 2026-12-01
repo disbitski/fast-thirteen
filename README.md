@@ -152,6 +152,9 @@ Use the circular color swatches at the top of the web app to choose Light,
 Cyan, Purple, SpaceX, or the red-and-black Ferrari theme. The picker is
 available on Tracker, Dashboard, and Settings.
 
+With a keyboard, use **Tab** to focus a color swatch, then press **Enter** or
+**Space** to select it.
+
 Your choice applies across all three pages and saves automatically in this
 browser. Each browser and site address keeps its own preference, so you can
 use different themes on different devices.
