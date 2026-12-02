@@ -432,9 +432,14 @@ test("deleted sessions do not affect dashboard statistics", () => {
 });
 
 test("does not allow an active fast to be deleted", () => {
-  const active = session("2026-06-14T22:00:00.000Z", null);
+  const active = startFast(new Date("2026-06-14T22:00:00.000Z"), 14.5);
+  const original = { ...active };
 
-  assert.throws(() => deleteSession(active), /An active fast cannot be deleted/);
+  assert.throws(
+    () => deleteSession(active, new Date("2026-06-15T08:00:00.000Z")),
+    /An active fast cannot be deleted/,
+  );
+  assert.deepEqual(active, original);
 });
 
 test("deleting a fast twice preserves its original deletion time", () => {
