@@ -148,7 +148,7 @@ test("summarizes completed fasts and total tracked time", () => {
   assert.equal(stats.totalHours, 25);
 });
 
-test("counts a streak ending today or yesterday", () => {
+test("counts a streak ending today or yesterday regardless of session order", () => {
   const sessions = [
     session("2026-06-09T10:00:00", "2026-06-10T00:00:00"),
     session("2026-06-10T10:00:00", "2026-06-11T00:00:00"),
@@ -158,6 +158,7 @@ test("counts a streak ending today or yesterday", () => {
   assert.equal(currentStreak(sessions, new Date("2026-06-12T12:00:00")), 3);
   assert.equal(currentStreak(sessions, new Date("2026-06-13T12:00:00")), 3);
   assert.equal(currentStreak(sessions, new Date("2026-06-14T12:00:00")), 0);
+  assert.equal(currentStreak([...sessions].reverse(), new Date("2026-06-12T12:00:00")), 3);
 });
 
 test("a goal-reaching running fast extends the streak only after it ends", () => {
