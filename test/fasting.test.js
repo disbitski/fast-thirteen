@@ -195,7 +195,7 @@ test("multiple completed fasts on one day count as one streak day", () => {
   assert.equal(currentStreak(sessions, new Date("2026-09-27T12:00:00")), 2);
 });
 
-test("deleting the only qualifying fast on a middle day breaks the streak", () => {
+test("deletion breaks a streak only when the day has no other qualifying fast", () => {
   const sessions = [
     session("2026-11-17T18:00:00", "2026-11-18T07:00:00"),
     session("2026-11-18T18:00:00", "2026-11-19T07:00:00"),
@@ -206,6 +206,9 @@ test("deleting the only qualifying fast on a middle day breaks the streak", () =
   assert.equal(currentStreak(sessions, now), 3);
   sessions[1] = deleteSession(sessions[1], now);
   assert.equal(currentStreak(sessions, now), 1);
+
+  const anotherFastThatDay = session("2026-11-19T08:00:00", "2026-11-19T10:00:00", 2);
+  assert.equal(currentStreak([...sessions, anotherFastThatDay], now), 3);
 });
 
 test("keeps a streak across the new year", () => {
