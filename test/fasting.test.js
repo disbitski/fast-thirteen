@@ -331,8 +331,10 @@ test("session ids stay distinct when generated at the same timestamp", () => {
   }
 });
 
-test("corrects a completed session while preserving its target", () => {
-  const original = session("2026-06-14T23:00:00.000Z", "2026-06-15T11:00:00.000Z", 13);
+test("corrects a completed session without changing its identity, target, or original record", () => {
+  const original = Object.freeze(
+    session("2026-06-14T23:00:00.000Z", "2026-06-15T11:00:00.000Z", 13),
+  );
   const corrected = correctSession(
     original,
     "2026-06-14T22:30:00.000Z",
@@ -340,9 +342,11 @@ test("corrects a completed session while preserving its target", () => {
     new Date("2026-06-15T13:00:00.000Z"),
   );
 
+  assert.equal(corrected.id, original.id);
   assert.equal(corrected.targetHours, 13);
   assert.equal(corrected.startedAt, "2026-06-14T22:30:00.000Z");
   assert.equal(corrected.endedAt, "2026-06-15T12:00:00.000Z");
+  assert.equal(corrected.updatedAt, "2026-06-15T13:00:00.000Z");
   assert.equal(isComplete(corrected), true);
 });
 
