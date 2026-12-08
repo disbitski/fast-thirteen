@@ -63,7 +63,7 @@ test("recovers from an unknown saved theme when a valid theme is selected", () =
   assert.equal(loadTheme(storage), "purple");
 });
 
-test("falls back safely when browser storage is unavailable", () => {
+test("falls back safely and applies a selection when browser storage is unavailable", () => {
   const brokenStorage = {
     getItem() {
       throw new Error("Storage unavailable");
@@ -72,9 +72,11 @@ test("falls back safely when browser storage is unavailable", () => {
       throw new Error("Storage unavailable");
     },
   };
+  const root = { dataset: {} };
 
   assert.equal(loadTheme(brokenStorage), DEFAULT_THEME);
-  assert.equal(saveTheme(brokenStorage, "cyan"), "cyan");
+  assert.equal(applyTheme(root, saveTheme(brokenStorage, "cyan")), "cyan");
+  assert.equal(root.dataset.theme, "cyan");
 });
 
 test("a selected theme still applies when storage can be read but not written", () => {
