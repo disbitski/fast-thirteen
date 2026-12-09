@@ -192,6 +192,9 @@ Completed-fast durations use `hours:minutes`: `13:30` means 13 hours and
 30 minutes. The running fast also includes seconds (`hours:minutes:seconds`).
 Elapsed hours continue past 24 rather than resetting each day.
 
+**Goal reached** and **Fast ended early** compare the duration with that fast's
+saved target. Choose **Edit** beside a completed fast to see its target.
+
 Older fasts stay saved when they leave this list; the history limit only
 controls what appears on the Tracker.
 
