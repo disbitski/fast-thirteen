@@ -501,7 +501,7 @@ test("a valid correction succeeds after a rejected future end time", () => {
   assert.deepEqual(completed, original);
 });
 
-test("rejects corrections that end in the future", () => {
+test("rejects corrections ending even one millisecond in the future", () => {
   const completed = session("2026-06-14T23:00:00.000Z", "2026-06-15T11:00:00.000Z");
 
   assert.throws(
@@ -509,7 +509,7 @@ test("rejects corrections that end in the future", () => {
       correctSession(
         completed,
         completed.startedAt,
-        "2026-06-15T14:00:00.000Z",
+        "2026-06-15T13:00:00.001Z",
         new Date("2026-06-15T13:00:00.000Z"),
       ),
     /cannot end in the future/,
