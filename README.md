@@ -75,6 +75,15 @@ Instagram: [@thedavedev](https://www.instagram.com/thedavedev/).
 - JSON backup export and restore
 - Native SwiftUI apps for iPhone, macOS, and standalone Apple Watch
 
+## Web App Guide
+
+- [Screen layout](#tracker-screen-layout)
+- [Themes and keyboard controls](#choose-a-web-theme)
+- [Fasting targets](#change-your-fasting-target)
+- [Recent history](#recent-web-history)
+- [Day streaks](#how-the-day-streak-works)
+- [Correcting a fast](#forgot-to-end-a-fast)
+
 ## Run Locally
 
 Use Node.js 20 or newer and run these commands from the repository root.
