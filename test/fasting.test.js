@@ -450,8 +450,10 @@ test("does not allow an active fast to be deleted", () => {
   assert.deepEqual(active, original);
 });
 
-test("deleting a fast twice preserves its original deletion time", () => {
-  const completed = session("2026-10-21T18:00:00.000Z", "2026-10-22T07:00:00.000Z");
+test("deletion preserves the original record and repeated deletion preserves its time", () => {
+  const completed = Object.freeze(
+    session("2026-10-21T18:00:00.000Z", "2026-10-22T07:00:00.000Z"),
+  );
   const deleted = deleteSession(completed, new Date("2026-10-22T08:00:00.000Z"));
   const original = { ...deleted };
 
