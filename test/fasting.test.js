@@ -88,14 +88,17 @@ test("an active fast keeps counting beyond a 48-hour goal", () => {
   assert.equal(isComplete(active, now), true);
 });
 
-test("an ended fast does not keep progressing as time passes", () => {
+test("an ended fast keeps its duration and progress when the clock moves in either direction", () => {
   const active = startFast(new Date("2026-09-06T20:00:00.000Z"), 13);
   const ended = endFast(active, new Date("2026-09-07T08:00:00.000Z"));
+  const earlierClock = new Date("2026-09-07T07:00:00.000Z");
   const nextDay = new Date("2026-09-08T08:00:00.000Z");
 
-  assert.equal(durationMs(ended, nextDay), 12 * 60 * 60 * 1000);
-  assert.equal(progress(ended, nextDay), 12 / 13);
-  assert.equal(isComplete(ended, nextDay), false);
+  for (const now of [earlierClock, nextDay]) {
+    assert.equal(durationMs(ended, now), 12 * 60 * 60 * 1000);
+    assert.equal(progress(ended, now), 12 / 13);
+    assert.equal(isComplete(ended, now), false);
+  }
 });
 
 test("ending a fast twice preserves the original end time", () => {
