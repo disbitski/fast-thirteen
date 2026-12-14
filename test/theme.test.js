@@ -79,8 +79,9 @@ test("falls back safely and applies a selection when browser storage is unavaila
   assert.equal(root.dataset.theme, "cyan");
 });
 
-test("a selected theme still applies when storage can be read but not written", () => {
+test("theme selection survives a write failure and saves again after recovery", () => {
   const storage = memoryStorage("cyan");
+  const workingSetItem = storage.setItem;
   storage.setItem = () => {
     throw new Error("Storage quota exceeded");
   };
@@ -90,6 +91,11 @@ test("a selected theme still applies when storage can be read but not written", 
 
   assert.equal(root.dataset.theme, "ferrari");
   assert.equal(loadTheme(storage), "cyan");
+
+  storage.setItem = workingSetItem;
+  applyTheme(root, saveTheme(storage, "purple"));
+  assert.equal(root.dataset.theme, "purple");
+  assert.equal(loadTheme(storage), "purple");
 });
 
 test("applies a normalized theme to the page root", () => {
