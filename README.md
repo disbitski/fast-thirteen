@@ -83,6 +83,7 @@ Instagram: [@thedavedev](https://www.instagram.com/thedavedev/).
 - [Recent history](#recent-web-history)
 - [Day streaks](#how-the-day-streak-works)
 - [Correcting a fast](#forgot-to-end-a-fast)
+- [Deleting an accidental fast](#delete-an-accidental-fast)
 
 ## Run Locally
 
@@ -245,13 +246,16 @@ Both timestamps are required. **Ended** must be after **Started** and cannot
 be in the future. If a correction is rejected, your saved fast stays unchanged.
 Check the error message, fix the dates or times, and choose **Save correction** again.
 
-For an accidental entry, choose **Delete fast**, then **Confirm delete**.
-Choose **Cancel** or press **Escape** to close the editor without saving your edits.
-
 The web app displays dates and times in your device's local time. Fasting
 duration uses elapsed time: when clocks move forward or back by one hour,
 a fast spanning that change can be an hour shorter or longer than the
 difference between the displayed clock times.
+
+### Delete An Accidental Fast
+
+In recent history, choose **Edit** beside the completed fast, then
+**Delete fast** and **Confirm delete**.
+Choose **Cancel** or press **Escape** to close the editor without saving your edits.
 
 ## Local Data
 
