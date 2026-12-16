@@ -428,7 +428,7 @@ test("missing or invalid correction timestamps leave the original fast unchanged
   ]) {
     assert.throws(
       () => correctSession(completed, startedAt, endedAt, now),
-      /Start and end times are required/,
+      /Enter valid start and end times/,
     );
     assert.deepEqual(completed, original);
   }

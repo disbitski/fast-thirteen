@@ -74,7 +74,7 @@ export function correctSession(session, startedAt, endedAt, now = new Date()) {
     Number.isNaN(start.getTime()) ||
     Number.isNaN(end.getTime())
   ) {
-    throw new Error("Start and end times are required");
+    throw new Error("Enter valid start and end times");
   }
 
   if (end.getTime() <= start.getTime()) {
