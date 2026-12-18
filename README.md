@@ -110,6 +110,12 @@ To check only the fasting logic while working on a small change:
 node --test test/fasting.test.js
 ```
 
+To check theme selection and preference storage:
+
+```sh
+node --test test/theme.test.js
+```
+
 ## Vercel Web Access
 
 The Vercel build publishes only the browser pages, CSS, configuration, and
