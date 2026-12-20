@@ -307,11 +307,11 @@ test("non-finite targets use the default goal rather than the range limits", () 
   }
 });
 
-test("captures the selected goal when starting a fast", () => {
-  const fast = startFast(new Date("2026-06-14T22:00:00.000Z"), 14.5);
+test("captures the selected goal and exact start time without rounding", () => {
+  const fast = startFast(new Date("2026-06-14T22:00:12.345Z"), 14.5);
 
   assert.equal(fast.targetHours, 14.5);
-  assert.equal(fast.startedAt, "2026-06-14T22:00:00.000Z");
+  assert.equal(fast.startedAt, "2026-06-14T22:00:12.345Z");
 });
 
 test("starting a fast captures a normalized goal for invalid or out-of-range input", () => {
