@@ -242,6 +242,9 @@ You can correct the recorded time in the web app:
 The **Saved duration** summary shows the fast before your edits. Save the
 correction to update the duration and goal result in history.
 
+Choose **Cancel** or press **Escape** to close the editor and discard unsaved
+corrections.
+
 The correction fields show times to the minute. A time you leave unchanged
 keeps its saved seconds, so saving without edits does not round the duration.
 
@@ -261,7 +264,7 @@ difference between the displayed clock times.
 
 In recent history, choose **Edit** beside the completed fast, then
 **Delete fast** and **Confirm delete**.
-Choose **Cancel** or press **Escape** to close the editor without saving your edits.
+Before confirming deletion, choose **Cancel** or press **Escape** to keep the fast.
 
 ## Local Data
 
