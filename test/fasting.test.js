@@ -118,10 +118,10 @@ test("ending a fast twice preserves the original end time", () => {
   assert.deepEqual(ended, original);
 });
 
-test("ending a fast preserves its identity and captured goal without mutating it", () => {
+test("ending a fast preserves its exact end time, identity, and captured goal without mutating it", () => {
   const active = startFast(new Date("2026-10-26T18:00:00.000Z"), 14.5);
   const original = { ...active };
-  const endedAt = new Date("2026-10-27T09:00:00.000Z");
+  const endedAt = new Date("2026-10-27T09:00:12.345Z");
   const ended = endFast(active, endedAt);
 
   assert.equal(ended.id, active.id);
