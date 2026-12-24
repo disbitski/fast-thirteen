@@ -345,15 +345,15 @@ test("corrects a completed session without changing its identity, target, or ori
   );
   const corrected = correctSession(
     original,
-    "2026-06-14T22:30:00.000Z",
-    "2026-06-15T12:00:00.000Z",
+    "2026-06-14T22:30:12.345Z",
+    "2026-06-15T12:00:54.321Z",
     new Date("2026-06-15T13:00:00.000Z"),
   );
 
   assert.equal(corrected.id, original.id);
   assert.equal(corrected.targetHours, 13);
-  assert.equal(corrected.startedAt, "2026-06-14T22:30:00.000Z");
-  assert.equal(corrected.endedAt, "2026-06-15T12:00:00.000Z");
+  assert.equal(corrected.startedAt, "2026-06-14T22:30:12.345Z");
+  assert.equal(corrected.endedAt, "2026-06-15T12:00:54.321Z");
   assert.equal(corrected.updatedAt, "2026-06-15T13:00:00.000Z");
   assert.equal(isComplete(corrected), true);
 });
