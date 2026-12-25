@@ -405,14 +405,17 @@ test("shortening a fast below its goal removes goal completion", () => {
   assert.equal(original.endedAt, "2026-09-16T08:00:00.000Z");
 });
 
-test("rejects corrections ending at or before the start", () => {
+test("rejects corrections ending at or before the start without changing the saved fast", () => {
   const completed = session("2026-06-14T23:00:00.000Z", "2026-06-15T11:00:00.000Z");
+  const original = { ...completed };
+  const now = new Date("2026-06-15T12:00:00.000Z");
 
   for (const endedAt of [completed.startedAt, "2026-06-14T22:59:59.999Z"]) {
     assert.throws(
-      () => correctSession(completed, completed.startedAt, endedAt),
+      () => correctSession(completed, completed.startedAt, endedAt, now),
       /End time must be after start time/,
     );
+    assert.deepEqual(completed, original);
   }
 });
 
