@@ -246,7 +246,9 @@ Choose **Cancel** or press **Escape** to close the editor and discard unsaved
 corrections.
 
 The correction fields show times to the minute. A time you leave unchanged
-keeps its saved seconds, so saving without edits does not round the duration.
+keeps its saved seconds and milliseconds, so saving without edits does not
+round the duration. A time you change is saved at the selected minute, with
+seconds set to zero.
 
 Changing **Ended** can move a fast within the recent-history list. If its new
 end date is outside the past 7 days, it leaves that list but stays saved.
