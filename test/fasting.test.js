@@ -248,18 +248,25 @@ test("streak days follow local dates rather than UTC midnight", () => {
   }
 });
 
-test("keeps a streak across a daylight-saving time change", () => {
+test("keeps a streak across spring and autumn daylight-saving changes", () => {
   const previousTimeZone = process.env.TZ;
   process.env.TZ = "America/New_York";
 
   try {
-    const sessions = [
+    const autumnSessions = [
       session("2026-10-30T20:00:00", "2026-10-31T10:00:00"),
       session("2026-10-31T20:00:00", "2026-11-01T10:00:00"),
       session("2026-11-01T20:00:00", "2026-11-02T10:00:00"),
     ];
 
-    assert.equal(currentStreak(sessions, new Date("2026-11-02T12:00:00")), 3);
+    assert.equal(currentStreak(autumnSessions, new Date("2026-11-02T12:00:00")), 3);
+
+    const springSessions = [
+      session("2026-03-06T20:00:00", "2026-03-07T10:00:00"),
+      session("2026-03-07T20:00:00", "2026-03-08T10:00:00"),
+      session("2026-03-08T20:00:00", "2026-03-09T10:00:00"),
+    ];
+    assert.equal(currentStreak(springSessions, new Date("2026-03-09T12:00:00")), 3);
   } finally {
     if (previousTimeZone === undefined) {
       delete process.env.TZ;
