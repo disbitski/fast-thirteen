@@ -219,13 +219,20 @@ test("deletion breaks a streak only when the day has no other qualifying fast", 
   assert.equal(currentStreak([...sessions, anotherFastThatDay], now), 3);
 });
 
-test("keeps a streak across the new year", () => {
+test("keeps a streak across year and leap-day boundaries", () => {
   const sessions = [
     session("2026-12-30T18:00:00", "2026-12-31T07:00:00"),
     session("2026-12-31T18:00:00", "2027-01-01T07:00:00"),
   ];
 
   assert.equal(currentStreak(sessions, new Date("2027-01-01T12:00:00")), 2);
+
+  const leapDaySessions = [
+    session("2028-02-27T18:00:00", "2028-02-28T07:00:00"),
+    session("2028-02-28T18:00:00", "2028-02-29T07:00:00"),
+    session("2028-02-29T18:00:00", "2028-03-01T07:00:00"),
+  ];
+  assert.equal(currentStreak(leapDaySessions, new Date("2028-03-01T12:00:00")), 3);
 });
 
 test("streak days follow local dates rather than UTC midnight", () => {
