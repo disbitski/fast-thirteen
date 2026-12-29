@@ -191,6 +191,9 @@ test("streaks use each fast's saved goal when a duration is corrected", () => {
 
   const corrected = correctSession(today, today.startedAt, "2026-11-22T08:30:00", now);
   assert.equal(currentStreak([yesterday, corrected], now), 2);
+
+  const shortened = correctSession(corrected, corrected.startedAt, "2026-11-22T08:29:59.999", now);
+  assert.equal(currentStreak([yesterday, shortened], now), 1);
 });
 
 test("multiple completed fasts on one day count as one streak day", () => {
