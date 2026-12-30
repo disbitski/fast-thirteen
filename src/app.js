@@ -677,7 +677,7 @@ function renderHistory() {
         </div>
         <div class="session-result-column">
           <span class="session-duration" title="Duration in hours and minutes">${formatHoursAndMinutes(durationMs(session))}</span>
-          <span class="session-result ${complete ? "complete" : ""}">${complete ? "Goal reached" : "Fast ended early"}</span>
+          <span class="session-result ${complete ? "complete" : ""}">${complete ? "Goal reached" : "Ended before goal"}</span>
           <button class="text-button edit-session" type="button" data-session-id="${session.id}" aria-label="Edit fast from ${formatDate(session.startedAt)} at ${formatTime(session.startedAt)} to ${formatDate(session.endedAt)} at ${formatTime(session.endedAt)}">Edit</button>
         </div>
       `;
@@ -698,7 +698,7 @@ function openSessionDialog(sessionId) {
   elements.sessionEndedAt.value = toLocalInputValue(session.endedAt);
   elements.sessionSummary.textContent =
     `Saved duration: ${formatHoursAndMinutes(durationMs(session))} · ${session.targetHours}-hour goal · ` +
-    `${isComplete(session) ? "Goal reached" : "Ended early"}`;
+    `${isComplete(session) ? "Goal reached" : "Ended before goal"}`;
   elements.sessionDialog.showModal();
 }
 
