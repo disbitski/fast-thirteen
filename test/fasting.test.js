@@ -229,6 +229,8 @@ test("keeps a streak across year and leap-day boundaries", () => {
   ];
 
   assert.equal(currentStreak(sessions, new Date("2027-01-01T12:00:00")), 2);
+  assert.equal(currentStreak(sessions, new Date("2027-01-02T12:00:00")), 2);
+  assert.equal(currentStreak(sessions, new Date("2027-01-03T12:00:00")), 0);
 
   const leapDaySessions = [
     session("2028-02-27T18:00:00", "2028-02-28T07:00:00"),
