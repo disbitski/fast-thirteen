@@ -221,6 +221,8 @@ fast that reached its own saved goal. A fast counts on the day it ended;
 multiple qualifying fasts on the same day count as one streak day. A running
 fast does not count until you end it, even if its goal is already reached.
 
+A new month or year does not reset an uninterrupted streak.
+
 Your streak stays visible if your latest qualifying day was yesterday, giving
 you today to continue it. If neither today nor yesterday has a qualifying
 fast, the streak is zero.
