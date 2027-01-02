@@ -196,6 +196,20 @@ test("streaks use each fast's saved goal when a duration is corrected", () => {
   assert.equal(currentStreak([yesterday, shortened], now), 1);
 });
 
+test("moving a corrected end time to the previous day recalculates the streak", () => {
+  const sessions = [
+    session("2026-11-17T18:00:00", "2026-11-18T07:00:00"),
+    session("2026-11-18T22:00:00", "2026-11-19T01:00:00", 1),
+    session("2026-11-19T18:00:00", "2026-11-20T07:00:00"),
+  ];
+  const now = new Date("2026-11-20T12:00:00");
+
+  assert.equal(currentStreak(sessions, now), 3);
+  sessions[1] = correctSession(sessions[1], sessions[1].startedAt, "2026-11-18T23:00:00", now);
+  assert.equal(isComplete(sessions[1]), true);
+  assert.equal(currentStreak(sessions, now), 1);
+});
+
 test("multiple completed fasts on one day count as one streak day", () => {
   const sessions = [
     session("2026-09-25T18:00:00", "2026-09-26T07:00:00"),
